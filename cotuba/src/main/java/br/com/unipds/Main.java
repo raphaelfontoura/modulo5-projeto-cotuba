@@ -14,18 +14,22 @@ public class Main {
     int executar(String[] args) {
 
         try {
-            CommandLineBuilder cmd = new CommandLineBuilder(args);
+            var cmd = CommandLineBuilder.builder(args);
 
             var formato = cmd.getFormato();
             var arquivoDeSaida = cmd.getArquivoDeSaida();
             var diretorioDosMD = cmd.getDiretorioDosMD();
+
+            var parserMarkdonw = new ParserMarkdown();
+            var htmls = parserMarkdonw.renderHtmls(diretorioDosMD);
+
             if ("pdf".equals(formato)) {
                 var geradorPdf = new GeneratePDF();
-                geradorPdf.generatePdf(diretorioDosMD, arquivoDeSaida);
+                geradorPdf.generatePdf(htmls, arquivoDeSaida);
 
             } else if ("epub".equals(formato)) {
                 var geradorEpub = new GenerateEPUB();
-                geradorEpub.generateEpub(diretorioDosMD, arquivoDeSaida);
+                geradorEpub.generateEpub(htmls, arquivoDeSaida);
 
             } else {
                 throw new IllegalArgumentException("Formato do ebook inválido: " + formato);

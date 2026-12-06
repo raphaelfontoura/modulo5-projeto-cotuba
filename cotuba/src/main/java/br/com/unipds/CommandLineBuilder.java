@@ -17,16 +17,25 @@ import java.util.Comparator;
 
 public class CommandLineBuilder {
 
+    private static Options options;
+    private static CommandLineParser cmdParser;
+    private static HelpFormatter ajuda;
     private Path diretorioDosMD;
     private String formato;
     private Path arquivoDeSaida;
-    private CommandLine cmd;
+    private static CommandLine cmd;
 
-    public static boolean modoVerboso = false;
+    public static boolean modoVerboso;
 
-    public CommandLineBuilder(String[] args) {
-        var options = new Options();
+    private CommandLineBuilder() {
+        modoVerboso = false;
+        options = new Options();
+        cmdParser = new DefaultParser();
+        ajuda = new HelpFormatter();
+    }
 
+    public static CommandLineBuilder builder(String[] args) {
+        CommandLineBuilder commandLineBuilder = new CommandLineBuilder();
         var opcaoDeDiretorioDosMD = new Option("d", "dir", true,
                 "Diretório que contém os arquivos md. Default: diretório atual.");
         options.addOption(opcaoDeDiretorioDosMD);
@@ -43,10 +52,6 @@ public class CommandLineBuilder {
                 "Habilita modo verboso.");
         options.addOption(opcaoModoVerboso);
 
-        CommandLineParser cmdParser = new DefaultParser();
-        var ajuda = new HelpFormatter();
-        CommandLine cmd;
-
         try {
             cmd = cmdParser.parse(options, args);
         } catch (ParseException e) {
@@ -55,6 +60,39 @@ public class CommandLineBuilder {
             throw new RuntimeException(e);
         }
 
+        commandLineBuilder.setNomeDiretorioMarkdown();
+
+        commandLineBuilder.setFormato();
+
+        commandLineBuilder.setArquivoSaida();
+
+        commandLineBuilder.handleFile();
+
+        modoVerboso = cmd.hasOption("verbose");
+
+        return commandLineBuilder;
+    }
+
+    private void setArquivoSaida() {
+        String nomeDoArquivoDeSaidaDoEbook = cmd.getOptionValue("output");
+        if (nomeDoArquivoDeSaidaDoEbook != null) {
+            arquivoDeSaida = Paths.get(nomeDoArquivoDeSaidaDoEbook);
+        } else {
+            arquivoDeSaida = Paths.get("book." + formato.toLowerCase());
+        }
+    }
+
+    private void setFormato() {
+        String nomeDoFormatoDoEbook = cmd.getOptionValue("format");
+
+        if (nomeDoFormatoDoEbook != null) {
+            formato = nomeDoFormatoDoEbook.toLowerCase();
+        } else {
+            formato = "pdf";
+        }
+    }
+
+    private void setNomeDiretorioMarkdown() {
         String nomeDoDiretorioDosMD = cmd.getOptionValue("dir");
 
         if (nomeDoDiretorioDosMD != null) {
@@ -66,22 +104,9 @@ public class CommandLineBuilder {
             Path diretorioAtual = Paths.get("");
             diretorioDosMD = diretorioAtual;
         }
+    }
 
-        String nomeDoFormatoDoEbook = cmd.getOptionValue("format");
-
-        if (nomeDoFormatoDoEbook != null) {
-            formato = nomeDoFormatoDoEbook.toLowerCase();
-        } else {
-            formato = "pdf";
-        }
-
-        String nomeDoArquivoDeSaidaDoEbook = cmd.getOptionValue("output");
-        if (nomeDoArquivoDeSaidaDoEbook != null) {
-            arquivoDeSaida = Paths.get(nomeDoArquivoDeSaidaDoEbook);
-        } else {
-            arquivoDeSaida = Paths.get("book." + formato.toLowerCase());
-        }
-
+    private void handleFile() {
         try {
             if (Files.isDirectory(arquivoDeSaida)) {
                 // deleta arquivos do diretório recursivamente
@@ -93,7 +118,6 @@ public class CommandLineBuilder {
         } catch (IOException ex) {
             throw new RuntimeException(ex);
         }
-        modoVerboso = cmd.hasOption("verbose");
     }
 
     public Path getDiretorioDosMD() {
