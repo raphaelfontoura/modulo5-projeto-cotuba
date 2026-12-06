@@ -1,8 +1,5 @@
 package br.com.unipds;
 
-import nl.siegmann.epublib.domain.GuideReference;
-import nl.siegmann.epublib.domain.Resource;
-import nl.siegmann.epublib.service.MediatypeService;
 import org.commonmark.node.AbstractVisitor;
 import org.commonmark.node.Heading;
 import org.commonmark.node.Node;
@@ -29,25 +26,6 @@ public class ParserMarkdown {
         renderer = HtmlRenderer.builder().build();
     }
 
-    public String getHtml(Path arquivoMD) {
-        return renderer.render(getNode(arquivoMD));
-    }
-
-    public String getEpubHtml(Path arquivoMD) {
-        var html = this.getHtml(arquivoMD);
-        // TODO: usar título do capítulo
-        return """
-                 <html xmlns="http://www.w3.org/1999/xhtml">
-                   <head>
-                     <title>Capítulo</title>
-                   </head>
-                   <body>
-                     %s
-                   </body>
-                 </html>
-               """.formatted(html);
-    }
-
     public List<String> renderHtmls(Path diretorioDosMD) {
         PathMatcher matcher = FileSystems.getDefault().getPathMatcher("glob:**/*.md");
         try (Stream<Path> streamMDs = Files.list(diretorioDosMD)) {
@@ -69,6 +47,10 @@ public class ParserMarkdown {
         } catch (IOException ex) {
             throw new IllegalStateException("Erro tentando encontrar arquivos .md em " + diretorioDosMD.toAbsolutePath(), ex);
         }
+    }
+
+    private String getHtml(Path arquivoMD) {
+        return renderer.render(getNode(arquivoMD));
     }
 
     private Node getNode(Path arquivoMD) {
