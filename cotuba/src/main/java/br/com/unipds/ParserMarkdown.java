@@ -37,20 +37,19 @@ public class ParserMarkdown {
             if (arquivosMD.isEmpty()) {
                 throw new IllegalStateException("Não foram encontrados capítulos (arquivos .md) no diretório: " + diretorioDosMD.toAbsolutePath());
             }
-            return arquivosMD.stream().map(arquivoMD -> {
-                try {
-                    return getHtml(arquivoMD);
-                } catch (Exception ex) {
-                    throw new IllegalStateException("Erro ao renderizar para HTML o arquivo " + arquivoMD, ex);
-                }
-            }).toList();
+            return arquivosMD.stream().map(this::getHtml).toList();
         } catch (IOException ex) {
             throw new IllegalStateException("Erro tentando encontrar arquivos .md em " + diretorioDosMD.toAbsolutePath(), ex);
         }
     }
 
     private String getHtml(Path arquivoMD) {
-        return renderer.render(getNode(arquivoMD));
+        try {
+            return renderer.render(getNode(arquivoMD));
+        } catch (Exception ex) {
+            throw new IllegalStateException("Erro ao renderizar para HTML o arquivo " + arquivoMD, ex);
+        }
+
     }
 
     private Node getNode(Path arquivoMD) {
