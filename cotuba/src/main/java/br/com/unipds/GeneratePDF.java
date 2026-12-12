@@ -12,22 +12,22 @@ import com.itextpdf.layout.element.IElement;
 import com.itextpdf.layout.properties.AreaBreakType;
 
 import java.nio.file.Files;
-import java.nio.file.Path;
 import java.util.List;
 
 public class GeneratePDF {
 
-    public void generatePdf(List<String> htmls, Path arquivoDeSaida) {
+    public void generatePdf(Ebook ebook) {
+        var arquivoDeSaida = ebook.getArquivoSaida();
+        var capitulos = ebook.getCapitulos();
         try (var writer = new PdfWriter(Files.newOutputStream(arquivoDeSaida));
-             var pdf = new PdfDocument(writer);
-             var pdfDocument = new Document(pdf)) {
+            var pdf = new PdfDocument(writer);
+            var pdfDocument = new Document(pdf)) {
 
-            //TODO: definir título e autor para o livro
-            pdf.getDocumentInfo().setTitle("Livro");
-            pdf.getDocumentInfo().setAuthor("Autor");
+            pdf.getDocumentInfo().setTitle(ebook.getTitulo());
+            pdf.getDocumentInfo().setAuthor(ebook.getAutor());
 
-            htmls.forEach(html -> {
-                List<IElement> convertToElements = HtmlConverter.convertToElements(html);
+            capitulos.forEach(capitulo -> {
+                List<IElement> convertToElements = HtmlConverter.convertToElements(capitulo.getHtml());
 
                 if (pdf.getNumberOfPages() == 0) {
                     pdf.addNewPage();
@@ -38,8 +38,7 @@ public class GeneratePDF {
                     rootOutline = pdf.getOutlines(false);
                 }
 
-                // TODO: usar título do capítulo
-                PdfOutline chapterOutline = rootOutline.addOutline("Capítulo");
+                PdfOutline chapterOutline = rootOutline.addOutline(capitulo.getTitulo());
                 chapterOutline.addDestination(PdfExplicitDestination.createFit(pdf.getLastPage()));
 
                 for (IElement element : convertToElements) {

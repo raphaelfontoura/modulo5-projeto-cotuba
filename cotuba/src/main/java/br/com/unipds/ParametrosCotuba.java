@@ -1,0 +1,9 @@
+package br.com.unipds;
+
+import java.nio.file.Path;
+
+public record ParametrosCotuba(
+        Path diretorioDosMD,
+        FormatoEbook formato,
+        Path arquivoDeSaida
+) { }

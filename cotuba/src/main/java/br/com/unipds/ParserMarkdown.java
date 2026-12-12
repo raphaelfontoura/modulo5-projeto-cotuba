@@ -26,7 +26,7 @@ public class ParserMarkdown {
         renderer = HtmlRenderer.builder().build();
     }
 
-    public List<String> renderHtmls(Path diretorioDosMD) {
+    public List<Capitulo> render(Path diretorioDosMD) {
         PathMatcher matcher = FileSystems.getDefault().getPathMatcher("glob:**/*.md");
         try (Stream<Path> streamMDs = Files.list(diretorioDosMD)) {
             List<Path> arquivosMD = streamMDs
@@ -37,32 +37,36 @@ public class ParserMarkdown {
             if (arquivosMD.isEmpty()) {
                 throw new IllegalStateException("Não foram encontrados capítulos (arquivos .md) no diretório: " + diretorioDosMD.toAbsolutePath());
             }
-            return arquivosMD.stream().map(this::getHtml).toList();
+            return arquivosMD.stream().map(this::renderCapituloHtml).toList();
         } catch (IOException ex) {
             throw new IllegalStateException("Erro tentando encontrar arquivos .md em " + diretorioDosMD.toAbsolutePath(), ex);
         }
     }
 
-    private String getHtml(Path arquivoMD) {
+    private Capitulo renderCapituloHtml(Path arquivoMD) {
         try {
-            return renderer.render(getNode(arquivoMD));
+            Capitulo capitulo = new Capitulo();
+            capitulo.setArquivoMarkdown(arquivoMD);
+            var html = renderer.render(transformNode(capitulo));
+            capitulo.setHtml(html);
+            return capitulo;
         } catch (Exception ex) {
             throw new IllegalStateException("Erro ao renderizar para HTML o arquivo " + arquivoMD, ex);
         }
 
     }
 
-    private Node getNode(Path arquivoMD) {
-        Node document = null;
+    private Node transformNode(Capitulo capitulo) {
+        Node document;
         try {
-            document = parser.parseReader(Files.newBufferedReader(arquivoMD));
+            document = parser.parseReader(Files.newBufferedReader(capitulo.getArquivoMarkdown()));
             document.accept(new AbstractVisitor() {
                 @Override
                 public void visit(Heading heading) {
                     if (heading.getLevel() == 1) {
                         // capítulo
                         String tituloDoCapitulo = ((Text) heading.getFirstChild()).getLiteral();
-                        // TODO: usar título do capítulo
+                        capitulo.setTitulo(tituloDoCapitulo);
                     } else if (heading.getLevel() == 2) {
                         // seção
                     } else if (heading.getLevel() == 3) {
@@ -73,7 +77,7 @@ public class ParserMarkdown {
             });
             return document;
         } catch (Exception ex) {
-            throw new IllegalStateException("Erro ao fazer parse do arquivo " + arquivoMD, ex);
+            throw new IllegalStateException("Erro ao fazer parse do arquivo " + capitulo.getArquivoMarkdown(), ex);
         }
     }
 }

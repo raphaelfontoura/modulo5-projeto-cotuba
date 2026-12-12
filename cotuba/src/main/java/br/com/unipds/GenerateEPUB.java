@@ -9,22 +9,21 @@ import nl.siegmann.epublib.service.MediatypeService;
 
 import java.io.IOException;
 import java.nio.file.Files;
-import java.nio.file.Path;
-import java.util.List;
 
 public class GenerateEPUB {
 
-    public void generateEpub(List<String> htmls, Path arquivoDeSaida) {
+    public void generateEpub(Ebook ebook) {
+        var capitulos = ebook.getCapitulos();
+        var arquivoDeSaida = ebook.getArquivoSaida();
         try {
             var epub = new Book();
 
-            //TODO: definir título e autor para o livro
-            epub.getMetadata().addTitle("Livro");
-            epub.getMetadata().addAuthor(new Author("Autor"));
+            epub.getMetadata().addTitle(ebook.getTitulo());
+            epub.getMetadata().addAuthor(new Author(ebook.getAutor()));
 
             boolean[] ehPrimeiroCapitulo = {true};
 
-            htmls.forEach(html -> {
+            capitulos.forEach(capitulo -> {
                 String epubHtml = """
                           <html xmlns="http://www.w3.org/1999/xhtml">
                             <head>
@@ -34,10 +33,10 @@ public class GenerateEPUB {
                               %s
                             </body>
                           </html>
-                        """.formatted(html);
+                        """.formatted(capitulo.getHtml());
 
                 var chapter = new Resource(epubHtml.getBytes(), MediatypeService.XHTML);
-                epub.addSection("Capítulo", chapter);
+                epub.addSection(capitulo.getTitulo(), chapter);
 
                 if (ehPrimeiroCapitulo[0]) {
                     epub.getGuide().addReference(new GuideReference(chapter, "text", "Start Reading"));

@@ -14,27 +14,23 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.Comparator;
+import java.util.Objects;
 
 public class CommandLineBuilder {
 
     private static Options options;
     private static CommandLineParser cmdParser;
     private static HelpFormatter ajuda;
-    private Path diretorioDosMD;
-    private String formato;
-    private Path arquivoDeSaida;
     private static CommandLine cmd;
-
     public static boolean modoVerboso;
 
     private CommandLineBuilder() {
-        modoVerboso = false;
         options = new Options();
         cmdParser = new DefaultParser();
         ajuda = new HelpFormatter();
     }
 
-    public static CommandLineBuilder builder(String[] args) {
+    public static ParametrosCotuba builder(String[] args) {
         CommandLineBuilder commandLineBuilder = new CommandLineBuilder();
         var opcaoDeDiretorioDosMD = new Option("d", "dir", true,
                 "Diretório que contém os arquivos md. Default: diretório atual.");
@@ -60,76 +56,66 @@ public class CommandLineBuilder {
             throw new RuntimeException(e);
         }
 
-        commandLineBuilder.setNomeDiretorioMarkdown();
+        Path diretorioMarkdown = commandLineBuilder.setNomeDiretorioMarkdown();
 
-        commandLineBuilder.setFormato();
+        FormatoEbook formatoEbook = commandLineBuilder.setFormato();
 
-        commandLineBuilder.setArquivoSaida();
+        Path arquivoSaida = commandLineBuilder.setArquivoSaida(formatoEbook);
 
-        commandLineBuilder.handleFile();
+        commandLineBuilder.handleFile(arquivoSaida);
 
         modoVerboso = cmd.hasOption("verbose");
 
-        return commandLineBuilder;
+        return new ParametrosCotuba(diretorioMarkdown, formatoEbook, arquivoSaida);
     }
 
-    private void setArquivoSaida() {
+    private Path setArquivoSaida(FormatoEbook formato) {
         String nomeDoArquivoDeSaidaDoEbook = cmd.getOptionValue("output");
-        if (nomeDoArquivoDeSaidaDoEbook != null) {
-            arquivoDeSaida = Paths.get(nomeDoArquivoDeSaidaDoEbook);
-        } else {
-            arquivoDeSaida = Paths.get("book." + formato.toLowerCase());
-        }
+        return Paths.get(Objects.requireNonNullElseGet(nomeDoArquivoDeSaidaDoEbook, () -> "book." + formato.name().toLowerCase()));
     }
 
-    private void setFormato() {
+    private FormatoEbook setFormato() {
         String nomeDoFormatoDoEbook = cmd.getOptionValue("format");
 
         if (nomeDoFormatoDoEbook != null) {
-            formato = nomeDoFormatoDoEbook.toLowerCase();
+            try {
+                return FormatoEbook.valueOf(nomeDoFormatoDoEbook.toUpperCase());
+            } catch (IllegalArgumentException ex) {
+                throw new IllegalStateException("Formato do ebook inválido: " + nomeDoFormatoDoEbook, ex);
+            }
+
         } else {
-            formato = "pdf";
+            return FormatoEbook.PDF;
         }
     }
 
-    private void setNomeDiretorioMarkdown() {
+    private Path setNomeDiretorioMarkdown() {
         String nomeDoDiretorioDosMD = cmd.getOptionValue("dir");
-
         if (nomeDoDiretorioDosMD != null) {
-            diretorioDosMD = Paths.get(nomeDoDiretorioDosMD);
+            var diretorioDosMD = Paths.get(nomeDoDiretorioDosMD);
             if (!Files.isDirectory(diretorioDosMD)) {
                 throw new IllegalArgumentException(nomeDoDiretorioDosMD + " não é um diretório.");
             }
+            return diretorioDosMD;
         } else {
-            Path diretorioAtual = Paths.get("");
-            diretorioDosMD = diretorioAtual;
+            return Paths.get("");
         }
     }
 
-    private void handleFile() {
+    private void handleFile(Path arquivoDeSaida) {
         try {
             if (Files.isDirectory(arquivoDeSaida)) {
                 // deleta arquivos do diretório recursivamente
-                Files.walk(arquivoDeSaida).sorted(Comparator.reverseOrder())
-                        .map(Path::toFile).forEach(File::delete);
+                try (var caminhos = Files.walk(arquivoDeSaida)) {
+                    caminhos.sorted(Comparator.reverseOrder())
+                            .map(Path::toFile).forEach(File::delete);
+                }
             } else {
                 Files.deleteIfExists(arquivoDeSaida);
             }
         } catch (IOException ex) {
             throw new RuntimeException(ex);
         }
-    }
-
-    public Path getDiretorioDosMD() {
-        return diretorioDosMD;
-    }
-
-    public String getFormato() {
-        return formato;
-    }
-
-    public Path getArquivoDeSaida() {
-        return arquivoDeSaida;
     }
 
 }
