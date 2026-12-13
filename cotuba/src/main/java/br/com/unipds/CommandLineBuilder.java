@@ -18,20 +18,20 @@ import java.util.Objects;
 
 public class CommandLineBuilder {
 
-    private static Options options;
-    private static CommandLineParser cmdParser;
-    private static HelpFormatter ajuda;
-    private static CommandLine cmd;
-    public static boolean modoVerboso;
+    private final Options options;
+    private final CommandLineParser cmdParser;
+    private final HelpFormatter ajuda;
+    private CommandLine cmd;
+    private boolean modoVerboso;
 
-    private CommandLineBuilder() {
+    public CommandLineBuilder() {
         options = new Options();
         cmdParser = new DefaultParser();
         ajuda = new HelpFormatter();
     }
 
-    public static ParametrosCotuba builder(String[] args) {
-        CommandLineBuilder commandLineBuilder = new CommandLineBuilder();
+    public ParametrosCotuba builder(String[] args) {
+        modoVerboso = false;
         var opcaoDeDiretorioDosMD = new Option("d", "dir", true,
                 "Diretório que contém os arquivos md. Default: diretório atual.");
         options.addOption(opcaoDeDiretorioDosMD);
@@ -56,17 +56,21 @@ public class CommandLineBuilder {
             throw new RuntimeException(e);
         }
 
-        Path diretorioMarkdown = commandLineBuilder.setNomeDiretorioMarkdown();
-
-        FormatoEbook formatoEbook = commandLineBuilder.setFormato();
-
-        Path arquivoSaida = commandLineBuilder.setArquivoSaida(formatoEbook);
-
-        commandLineBuilder.handleFile(arquivoSaida);
-
         modoVerboso = cmd.hasOption("verbose");
 
-        return new ParametrosCotuba(diretorioMarkdown, formatoEbook, arquivoSaida);
+        Path diretorioMarkdown = setNomeDiretorioMarkdown();
+
+        FormatoEbook formatoEbook = setFormato();
+
+        Path arquivoSaida = setArquivoSaida(formatoEbook);
+
+        handleFile(arquivoSaida);
+
+        return new ParametrosCotuba(diretorioMarkdown, formatoEbook, arquivoSaida, modoVerboso);
+    }
+
+    public boolean isModoVerboso() {
+        return modoVerboso;
     }
 
     private Path setArquivoSaida(FormatoEbook formato) {

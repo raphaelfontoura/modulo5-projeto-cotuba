@@ -5,5 +5,6 @@ import java.nio.file.Path;
 public record ParametrosCotuba(
         Path diretorioDosMD,
         FormatoEbook formato,
-        Path arquivoDeSaida
+        Path arquivoDeSaida,
+        boolean verboso
 ) { }

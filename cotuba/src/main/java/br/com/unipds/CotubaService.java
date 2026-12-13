@@ -8,8 +8,10 @@ public class CotubaService {
         var formato = parametrosCotuba.formato();
         var arquivoDeSaida = parametrosCotuba.arquivoDeSaida();
 
-        var parserMarkdonw = new ParserMarkdown();
-        var capitulos = parserMarkdonw.render(diretorioDosMD);
+        var repositorio = new RepositorioCapitulos();
+        var capitulos = repositorio.buscarPorDiretorio(diretorioDosMD);
+        var parserMarkdown = new ParserMarkdown();
+        capitulos.forEach(parserMarkdown::render);
 
         var ebook = new Ebook();
         EbookProperties.ler(diretorioDosMD, ebook);

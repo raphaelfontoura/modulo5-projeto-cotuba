@@ -5,7 +5,16 @@ import java.nio.file.Path;
 public class Capitulo {
     private String titulo;
     private String html;
+    private String conteudoMarkdown;
     private Path arquivoMarkdown;
+
+    public String getConteudoMarkdown() {
+        return conteudoMarkdown;
+    }
+
+    public void setConteudoMarkdown(String conteudoMarkdown) {
+        this.conteudoMarkdown = conteudoMarkdown;
+    }
 
     public String getTitulo() {
         return titulo;

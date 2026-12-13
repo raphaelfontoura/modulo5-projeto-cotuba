@@ -1,7 +1,5 @@
 package br.com.unipds;
 
-import nl.siegmann.epublib.domain.*;
-
 public class Main {
 
     void main(String[] args) {
@@ -13,8 +11,10 @@ public class Main {
 
     int executar(String[] args) {
 
+        var commandLineBuilder = new CommandLineBuilder();
+        ParametrosCotuba parametrosCotuba = null;
         try {
-            var parametrosCotuba = CommandLineBuilder.builder(args);
+            parametrosCotuba = commandLineBuilder.builder(args);
 
             var cotubaService = new CotubaService();
             cotubaService.executar(parametrosCotuba);
@@ -23,7 +23,7 @@ public class Main {
 
         } catch (Exception ex) {
             System.err.println(ex.getMessage());
-            if (CommandLineBuilder.modoVerboso) {
+            if (parametrosCotuba != null ? parametrosCotuba.verboso() : commandLineBuilder.isModoVerboso()) {
                 System.err.println();
                 ex.printStackTrace();
             }

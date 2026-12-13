@@ -41,7 +41,9 @@ public class Ebook {
     }
 
     public void setCapitulos(List<Capitulo> capitulos) {
-        this.capitulos.addAll(capitulos);
+        var novosCapitulos = List.copyOf(capitulos);
+        this.capitulos.clear();
+        this.capitulos.addAll(novosCapitulos);
     }
 
     public Path getArquivoSaida() {
