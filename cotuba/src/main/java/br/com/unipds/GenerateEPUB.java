@@ -1,5 +1,7 @@
 package br.com.unipds;
 
+import jakarta.enterprise.context.ApplicationScoped;
+import jakarta.inject.Named;
 import nl.siegmann.epublib.domain.Author;
 import nl.siegmann.epublib.domain.Book;
 import nl.siegmann.epublib.domain.GuideReference;
@@ -10,9 +12,12 @@ import nl.siegmann.epublib.service.MediatypeService;
 import java.io.IOException;
 import java.nio.file.Files;
 
-public class GenerateEPUB {
+@ApplicationScoped
+@Named("generateEPUB")
+public class GenerateEPUB implements GenerateEbook {
 
-    public void generateEpub(Ebook ebook) {
+    @Override
+    public void generate(Ebook ebook) {
         var capitulos = ebook.getCapitulos();
         var arquivoDeSaida = ebook.getArquivoSaida();
         try {

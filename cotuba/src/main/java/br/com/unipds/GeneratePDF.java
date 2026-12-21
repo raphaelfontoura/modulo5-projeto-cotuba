@@ -10,13 +10,17 @@ import com.itextpdf.layout.element.AreaBreak;
 import com.itextpdf.layout.element.IBlockElement;
 import com.itextpdf.layout.element.IElement;
 import com.itextpdf.layout.properties.AreaBreakType;
+import jakarta.enterprise.context.ApplicationScoped;
+import jakarta.inject.Named;
 
 import java.nio.file.Files;
 import java.util.List;
 
-public class GeneratePDF {
+@ApplicationScoped
+@Named("generatePDF")
+public class GeneratePDF implements GenerateEbook {
 
-    public void generatePdf(Ebook ebook) {
+    public void generate(Ebook ebook) {
         var arquivoDeSaida = ebook.getArquivoSaida();
         var capitulos = ebook.getCapitulos();
         try (var writer = new PdfWriter(Files.newOutputStream(arquivoDeSaida));

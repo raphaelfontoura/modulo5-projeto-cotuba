@@ -1,14 +1,17 @@
 package br.com.unipds;
 
+import jakarta.enterprise.context.ApplicationScoped;
+
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.Properties;
 
+@ApplicationScoped
 public class EbookProperties {
 
-    public static void ler(Path diretorioMd, Ebook ebook) {
+    public void ler(Path diretorioMd, Ebook ebook) {
         try(var reader = Files.newBufferedReader(diretorioMd.resolve("ebook.properties"), StandardCharsets.UTF_8)) {
             Properties properties = new Properties();
             properties.load(reader);
