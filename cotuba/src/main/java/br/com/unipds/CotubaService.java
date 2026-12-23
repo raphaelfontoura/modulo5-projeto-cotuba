@@ -1,8 +1,9 @@
 package br.com.unipds;
 
 import jakarta.enterprise.context.ApplicationScoped;
+import jakarta.enterprise.inject.Any;
+import jakarta.enterprise.inject.Instance;
 import jakarta.inject.Inject;
-import jakarta.inject.Named;
 
 @ApplicationScoped
 public class CotubaService {
@@ -10,20 +11,17 @@ public class CotubaService {
     private final RepositorioCapitulos repositorio;
     private final ParserMarkdown parserMarkdown;
     private final EbookProperties ebookProperties;
-    private final GenerateEbook generatePDF;
-    private final GenerateEbook generateEPUB;
+    private final Instance<GenerateEbook> geradores;
 
     @Inject
     public CotubaService(RepositorioCapitulos repositorio,
                          ParserMarkdown parserMarkdown,
                          EbookProperties ebookProperties,
-                         @Named("generatePDF") GenerateEbook generatePDF,
-                         @Named("generateEPUB") GenerateEbook generateEPUB) {
+                         @Any Instance<GenerateEbook> geradoresEbook) {
         this.repositorio = repositorio;
         this.parserMarkdown = parserMarkdown;
         this.ebookProperties = ebookProperties;
-        this.generatePDF = generatePDF;
-        this.generateEPUB = generateEPUB;
+        this.geradores = geradoresEbook;
     }
 
     public void executar(ParametrosCotuba parametrosCotuba) {
@@ -43,16 +41,10 @@ public class CotubaService {
         ebook.setArquivoSaida(arquivoDeSaida);
         ebook.setCapitulos(capitulos);
 
-        GenerateEbook generateEbook;
-        if (FormatoEbook.PDF.equals(ebook.getFormato())) {
-            generateEbook = generatePDF;
+        try {
+            GenerateEbook generateEbook = geradores.select(FormatoEbookFilter.of(formato)).get();
             generateEbook.generate(ebook);
-
-        } else if (FormatoEbook.EPUB.equals(ebook.getFormato())) {
-            generateEbook = generateEPUB;
-            generateEbook.generate(ebook);
-
-        } else {
+        } catch (IllegalArgumentException ex) {
             throw new IllegalArgumentException("Formato do ebook inválido: " + formato);
         }
 

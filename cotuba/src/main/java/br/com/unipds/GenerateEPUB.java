@@ -1,7 +1,6 @@
 package br.com.unipds;
 
 import jakarta.enterprise.context.ApplicationScoped;
-import jakarta.inject.Named;
 import nl.siegmann.epublib.domain.Author;
 import nl.siegmann.epublib.domain.Book;
 import nl.siegmann.epublib.domain.GuideReference;
@@ -13,7 +12,7 @@ import java.io.IOException;
 import java.nio.file.Files;
 
 @ApplicationScoped
-@Named("generateEPUB")
+@EbookQualifier(FormatoEbook.EPUB)
 public class GenerateEPUB implements GenerateEbook {
 
     @Override
