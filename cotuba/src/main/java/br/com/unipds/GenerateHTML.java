@@ -43,7 +43,7 @@ public class GenerateHTML implements GenerateEbook{
                     <li>
                     <a href="%s">%s</a>
                     </li>
-                    """.formatted(capituloPath.get(capitulo).getFileName(), capitulo.getTitulo())
+                    """.formatted(capituloPath.get(capitulo).getFileName(), capitulo.titulo())
         ).collect(Collectors.joining());
 
         String sumarioHtml = """
@@ -66,7 +66,7 @@ public class GenerateHTML implements GenerateEbook{
     }
 
     private String obterNomeArquivoHtml(int index, Capitulo capitulo) {
-        String titulo = capitulo.getTitulo().toLowerCase().replaceAll("\\W", "");
+        String titulo = capitulo.titulo().toLowerCase().replaceAll("\\W", "");
         return "%02d-%s.html".formatted(index, titulo);
     }
 
@@ -81,7 +81,7 @@ public class GenerateHTML implements GenerateEbook{
                 %s
                 </body>
                 </html>
-                """.formatted(capitulo.getTitulo(), capitulo.getHtml());
+                """.formatted(capitulo.titulo(), capitulo.html());
         Files.writeString(arquivo, html, StandardCharsets.UTF_8);
     }
 }

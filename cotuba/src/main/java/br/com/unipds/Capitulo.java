@@ -2,41 +2,31 @@ package br.com.unipds;
 
 import java.nio.file.Path;
 
-public class Capitulo {
-    private String titulo;
-    private String html;
-    private String conteudoMarkdown;
-    private Path arquivoMarkdown;
+public record Capitulo(
+        String titulo,
+        String html,
+        Markdown markdown
+) {
+    public static class Builder {
+        private String titulo;
+        private String html;
+        private Markdown markdown;
 
-    public String getConteudoMarkdown() {
-        return conteudoMarkdown;
-    }
+        public Builder titulo(String titulo) {
+            this.titulo = titulo;
+            return this;
+        }
+        public Builder html(String html) {
+            this.html = html;
+            return this;
+        }
+        public Builder markdown(Markdown markdown) {
+            this.markdown = markdown;
+            return this;
+        }
 
-    public void setConteudoMarkdown(String conteudoMarkdown) {
-        this.conteudoMarkdown = conteudoMarkdown;
-    }
-
-    public String getTitulo() {
-        return titulo;
-    }
-
-    public void setTitulo(String titulo) {
-        this.titulo = titulo;
-    }
-
-    public String getHtml() {
-        return html;
-    }
-
-    public void setHtml(String html) {
-        this.html = html;
-    }
-
-    public Path getArquivoMarkdown() {
-        return arquivoMarkdown;
-    }
-
-    public void setArquivoMarkdown(Path arquivoMarkdown) {
-        this.arquivoMarkdown = arquivoMarkdown;
+        public Capitulo build() {
+            return new Capitulo(titulo, html, markdown);
+        }
     }
 }

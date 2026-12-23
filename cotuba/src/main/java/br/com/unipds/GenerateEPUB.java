@@ -37,10 +37,10 @@ public class GenerateEPUB implements GenerateEbook {
                               %s
                             </body>
                           </html>
-                        """.formatted(capitulo.getHtml());
+                        """.formatted(capitulo.html());
 
                 var chapter = new Resource(epubHtml.getBytes(), MediatypeService.XHTML);
-                epub.addSection(capitulo.getTitulo(), chapter);
+                epub.addSection(capitulo.titulo(), chapter);
 
                 if (ehPrimeiroCapitulo[0]) {
                     epub.getGuide().addReference(new GuideReference(chapter, "text", "Start Reading"));

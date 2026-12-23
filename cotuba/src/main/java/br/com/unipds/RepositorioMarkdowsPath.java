@@ -8,9 +8,9 @@ import java.nio.file.Path;
 import java.util.List;
 
 @ApplicationScoped
-public class RepositorioCapitulosPath implements RepositorioCapitulos {
+public class RepositorioMarkdowsPath implements RepositorioMarkdowns {
     @Override
-    public List<Capitulo> buscar(Path diretorio) {
+    public List<Markdown> buscar(Path diretorio) {
         try (var arquivos = Files.list(diretorio)) {
             var caminhos = arquivos
                     .filter(Files::isRegularFile)
@@ -21,18 +21,15 @@ public class RepositorioCapitulosPath implements RepositorioCapitulos {
             if (caminhos.isEmpty()) {
                 throw new IllegalStateException("Não foram encontrados capítulos (arquivos .md) no diretório: " + diretorio.toAbsolutePath());
             }
-            return caminhos.stream().map(this::lerCapitulo).toList();
+            return caminhos.stream().map(this::lerMarkdown).toList();
         } catch (IOException ex) {
             throw new IllegalStateException("Erro tentando encontrar arquivos .md em " + diretorio.toAbsolutePath(), ex);
         }
     }
 
-    private Capitulo lerCapitulo(Path arquivo) {
+    private Markdown lerMarkdown(Path arquivo) {
         try {
-            var capitulo = new Capitulo();
-            capitulo.setArquivoMarkdown(arquivo);
-            capitulo.setConteudoMarkdown(Files.readString(arquivo));
-            return capitulo;
+            return new Markdown(Files.readString(arquivo), arquivo);
         } catch (IOException ex) {
             throw new IllegalStateException("Erro ao ler o arquivo " + arquivo, ex);
         }

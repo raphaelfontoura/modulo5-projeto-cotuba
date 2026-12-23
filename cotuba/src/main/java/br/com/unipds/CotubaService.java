@@ -5,16 +5,19 @@ import jakarta.enterprise.inject.Any;
 import jakarta.enterprise.inject.Instance;
 import jakarta.inject.Inject;
 
+import java.util.List;
+import java.util.stream.Stream;
+
 @ApplicationScoped
 public class CotubaService {
 
-    private final RepositorioCapitulos repositorio;
+    private final RepositorioMarkdowns repositorio;
     private final ParserMarkdown parserMarkdown;
     private final EbookProperties ebookProperties;
     private final Instance<GenerateEbook> geradores;
 
     @Inject
-    public CotubaService(RepositorioCapitulos repositorio,
+    public CotubaService(RepositorioMarkdowns repositorio,
                          ParserMarkdown parserMarkdown,
                          EbookProperties ebookProperties,
                          @Any Instance<GenerateEbook> geradoresEbook) {
@@ -30,9 +33,9 @@ public class CotubaService {
         var formato = parametrosCotuba.formato();
         var arquivoDeSaida = parametrosCotuba.arquivoDeSaida();
 
-        var capitulos = repositorio.buscar(diretorioDosMD);
+        var markdowns = repositorio.buscar(diretorioDosMD);
 
-        capitulos.forEach(parserMarkdown::render);
+        List<Capitulo> capitulos = markdowns.stream().map(parserMarkdown::render).toList();
 
         var ebook = new Ebook();
         ebookProperties.ler(diretorioDosMD, ebook);

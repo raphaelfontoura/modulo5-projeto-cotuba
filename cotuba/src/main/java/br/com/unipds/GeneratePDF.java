@@ -30,7 +30,7 @@ public class GeneratePDF implements GenerateEbook {
             pdf.getDocumentInfo().setAuthor(ebook.getAutor());
 
             capitulos.forEach(capitulo -> {
-                List<IElement> convertToElements = HtmlConverter.convertToElements(capitulo.getHtml());
+                List<IElement> convertToElements = HtmlConverter.convertToElements(capitulo.html());
 
                 if (pdf.getNumberOfPages() == 0) {
                     pdf.addNewPage();
@@ -41,7 +41,7 @@ public class GeneratePDF implements GenerateEbook {
                     rootOutline = pdf.getOutlines(false);
                 }
 
-                PdfOutline chapterOutline = rootOutline.addOutline(capitulo.getTitulo());
+                PdfOutline chapterOutline = rootOutline.addOutline(capitulo.titulo());
                 chapterOutline.addDestination(PdfExplicitDestination.createFit(pdf.getLastPage()));
 
                 for (IElement element : convertToElements) {
