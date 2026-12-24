@@ -1,7 +1,5 @@
 package br.com.unipds;
 
-import java.nio.file.Path;
-
 public record Capitulo(
         String titulo,
         String html,

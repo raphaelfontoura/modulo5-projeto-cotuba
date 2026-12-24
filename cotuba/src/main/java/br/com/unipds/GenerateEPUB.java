@@ -17,13 +17,13 @@ public class GenerateEPUB implements GenerateEbook {
 
     @Override
     public void generate(Ebook ebook) {
-        var capitulos = ebook.getCapitulos();
-        var arquivoDeSaida = ebook.getArquivoSaida();
+        var capitulos = ebook.capitulos();
+        var arquivoDeSaida = ebook.arquivoSaida();
         try {
             var epub = new Book();
 
-            epub.getMetadata().addTitle(ebook.getTitulo());
-            epub.getMetadata().addAuthor(new Author(ebook.getAutor()));
+            epub.getMetadata().addTitle(ebook.titulo());
+            epub.getMetadata().addAuthor(new Author(ebook.autor()));
 
             boolean[] ehPrimeiroCapitulo = {true};
 

@@ -20,14 +20,14 @@ import java.util.List;
 public class GeneratePDF implements GenerateEbook {
 
     public void generate(Ebook ebook) {
-        var arquivoDeSaida = ebook.getArquivoSaida();
-        var capitulos = ebook.getCapitulos();
+        var arquivoDeSaida = ebook.arquivoSaida();
+        var capitulos = ebook.capitulos();
         try (var writer = new PdfWriter(Files.newOutputStream(arquivoDeSaida));
             var pdf = new PdfDocument(writer);
             var pdfDocument = new Document(pdf)) {
 
-            pdf.getDocumentInfo().setTitle(ebook.getTitulo());
-            pdf.getDocumentInfo().setAuthor(ebook.getAutor());
+            pdf.getDocumentInfo().setTitle(ebook.titulo());
+            pdf.getDocumentInfo().setAuthor(ebook.autor());
 
             capitulos.forEach(capitulo -> {
                 List<IElement> convertToElements = HtmlConverter.convertToElements(capitulo.html());

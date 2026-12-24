@@ -11,14 +11,13 @@ import java.util.Properties;
 @ApplicationScoped
 public class EbookProperties {
 
-    public void ler(Path diretorioMd, Ebook ebook) {
+    public PropriedadesEbook ler(Path diretorioMd) {
         try(var reader = Files.newBufferedReader(diretorioMd.resolve("ebook.properties"), StandardCharsets.UTF_8)) {
             Properties properties = new Properties();
             properties.load(reader);
             var titulo = properties.getProperty("ebook.titulo", "Titulo");
             var autor = properties.getProperty("ebook.autor", "Autor");
-            ebook.setTitulo(titulo);
-            ebook.setAutor(autor);
+            return new PropriedadesEbook(titulo, autor);
         } catch (IOException e) {
             throw new RuntimeException(e);
         }

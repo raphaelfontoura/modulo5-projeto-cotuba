@@ -24,9 +24,9 @@ public class ParserMarkdown {
                     }
                 }
             });
-            capituloBuilder.html(renderer.render(document));
-            capituloBuilder.markdown(markdown);
-            return capituloBuilder.build();
+            return capituloBuilder.html(renderer.render(document))
+                    .markdown(markdown)
+                    .build();
         } catch (Exception ex) {
             throw new IllegalStateException("Erro ao renderizar para HTML o arquivo " + markdown.arquivo(), ex);
         }

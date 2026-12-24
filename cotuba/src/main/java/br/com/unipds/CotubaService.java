@@ -6,7 +6,6 @@ import jakarta.enterprise.inject.Instance;
 import jakarta.inject.Inject;
 
 import java.util.List;
-import java.util.stream.Stream;
 
 @ApplicationScoped
 public class CotubaService {
@@ -37,12 +36,14 @@ public class CotubaService {
 
         List<Capitulo> capitulos = markdowns.stream().map(parserMarkdown::render).toList();
 
-        var ebook = new Ebook();
-        ebookProperties.ler(diretorioDosMD, ebook);
+        PropriedadesEbook propriedadesEbook = ebookProperties.ler(diretorioDosMD);
 
-        ebook.setFormato(formato);
-        ebook.setArquivoSaida(arquivoDeSaida);
-        ebook.setCapitulos(capitulos);
+        var ebook = new Ebook.Builder()
+                .titulo(propriedadesEbook.titulo())
+                .autor(propriedadesEbook.autor())
+                .formato(formato)
+                .arquivoSaida(arquivoDeSaida)
+                .capitulos(capitulos).builder();
 
         try {
             GenerateEbook generateEbook = geradores.select(FormatoEbookFilter.of(formato)).get();

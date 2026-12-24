@@ -16,12 +16,12 @@ public class GenerateHTML implements GenerateEbook{
 
     @Override
     public void generate(Ebook ebook) {
-        Path arquivoSaida = ebook.getArquivoSaida();
+        Path arquivoSaida = ebook.arquivoSaida();
         try {
             Path diretorioHTML = Files.createDirectory(arquivoSaida);
             int i = 1;
             Map<Capitulo, Path> htmlCapitulo = new LinkedHashMap<>();
-            for (Capitulo capitulo : ebook.getCapitulos()) {
+            for (Capitulo capitulo : ebook.capitulos()) {
                 String nomeArquivoHTML = obterNomeArquivoHtml(i, capitulo);
                 Path arquivoHTML = diretorioHTML.resolve(nomeArquivoHTML);
                 htmlCapitulo.put(capitulo, arquivoHTML);
@@ -38,7 +38,7 @@ public class GenerateHTML implements GenerateEbook{
     }
 
     private void escreveSumario(Ebook ebook, Path diretorioHTML, Map<Capitulo, Path> capituloPath) throws IOException {
-        String itensSumario = ebook.getCapitulos().stream().map(capitulo ->
+        String itensSumario = ebook.capitulos().stream().map(capitulo ->
             """
                     <li>
                     <a href="%s">%s</a>
@@ -60,7 +60,7 @@ public class GenerateHTML implements GenerateEbook{
                     </ul>
                 </body>
                 </html>
-                """.formatted(ebook.getTitulo(), ebook.getTitulo(), ebook.getAutor(), itensSumario);
+                """.formatted(ebook.titulo(), ebook.titulo(), ebook.autor(), itensSumario);
         Path arquivoIndex = diretorioHTML.resolve("index.html");
         Files.writeString(arquivoIndex, sumarioHtml, StandardCharsets.UTF_8);
     }
