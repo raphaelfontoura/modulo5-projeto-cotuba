@@ -7,4 +7,10 @@ public record ParametrosCotuba(
         FormatoEbook formato,
         Path arquivoDeSaida,
         boolean verboso
-) { }
+) {
+    ParametrosCotuba(Path diretorioDosMD,
+                     FormatoEbook formato,
+                     Path arquivoDeSaida) {
+        this(diretorioDosMD, formato, arquivoDeSaida, false);
+    }
+}
