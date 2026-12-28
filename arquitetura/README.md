@@ -58,7 +58,7 @@ System_Ext(repositorio, "Repositório do Autor", "Hospeda os fontes Markdown do 
 Rel(leitor, web, "Navega pelo catálogo e compra e-books", "HTTPS")
 Rel(autor, web, "Publica/edita livros e acompanha vendas", "HTTPS")
 Rel(web, api, "Solicita dados e operações da plataforma", "HTTPS/JSON (REST)")
-Rel(api, banco, "Lê e grava dados de negócio", "SQL")
+Rel(api, banco, "Lê e grava dados de negócio", "JDBC/SQL")
 Rel(api, gerador, "Solicita a geração/atualização de e-books", "HTTPS/JSON (API REST)")
 Rel(gerador, repositorio, "Clona o repositório e lê os fontes Markdown", "HTTPS ou SSH (Git)")
 Rel(gerador, storage, "Armazena os PDFs e EPUBs gerados", "HTTPS (API S3)")
