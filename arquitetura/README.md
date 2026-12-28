@@ -48,7 +48,7 @@ System_Boundary(cotubify, "Plataforma Cotubify") {
     Container(api, "API Principal", "Java, Spring Boot", "Gerencia contas, catálogo, compras e saldo/ledger dos autores.")
     Container(gerador, "Serviço Gerador de Ebooks", "Java, Spring Boot; API REST", "Clona o repositório do autor e executa o motor Cotuba para gerar PDF e EPUB.")
     ContainerDb(banco, "Banco de Dados Relacional", "PostgreSQL", "Armazena usuários, metadados dos livros, transações e ledger dos autores.")
-    Container(storage, "Armazenamento de Arquivos", "Object Storage compatível com AWS S3", "Armazena capas em alta resolução e arquivos PDF/EPUB para download.")
+    ContainerDb(storage, "Armazenamento de Arquivos", "Object Storage compatível com AWS S3", "Armazena capas em alta resolução e arquivos PDF/EPUB para download.")
 }
 
 System_Ext(pagamento, "Gateway de Pagamento", "Processa compras via Pix e cartão de crédito.")
