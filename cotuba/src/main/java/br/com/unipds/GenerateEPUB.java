@@ -10,15 +10,15 @@ import nl.siegmann.epublib.service.MediatypeService;
 
 import java.io.IOException;
 import java.nio.file.Files;
+import java.nio.file.Path;
 
 @ApplicationScoped
 @EbookQualifier(FormatoEbook.EPUB)
 public class GenerateEPUB implements GenerateEbook {
 
     @Override
-    public void generate(Ebook ebook) {
+    public void generate(Ebook ebook, Path arquivoDeSaida) {
         var capitulos = ebook.capitulos();
-        var arquivoDeSaida = ebook.arquivoSaida();
         try {
             var epub = new Book();
 

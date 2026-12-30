@@ -4,9 +4,11 @@ import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.enterprise.inject.Any;
 import jakarta.enterprise.inject.Instance;
 import jakarta.inject.Inject;
+import org.jmolecules.ddd.annotation.Service;
 
 import java.util.List;
 
+@Service
 @ApplicationScoped
 public class CotubaService {
 
@@ -42,12 +44,11 @@ public class CotubaService {
                 .titulo(propriedadesEbook.titulo())
                 .autor(propriedadesEbook.autor())
                 .formato(formato)
-                .arquivoSaida(arquivoDeSaida)
                 .capitulos(capitulos).builder();
 
         try {
             GenerateEbook generateEbook = geradores.select(FormatoEbookFilter.of(formato)).get();
-            generateEbook.generate(ebook);
+            generateEbook.generate(ebook, arquivoDeSaida);
         } catch (IllegalArgumentException ex) {
             throw new IllegalArgumentException("Formato do ebook inválido: " + formato);
         }

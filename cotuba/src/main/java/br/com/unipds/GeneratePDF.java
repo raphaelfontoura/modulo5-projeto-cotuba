@@ -13,14 +13,14 @@ import com.itextpdf.layout.properties.AreaBreakType;
 import jakarta.enterprise.context.ApplicationScoped;
 
 import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.List;
 
 @ApplicationScoped
 @EbookQualifier(FormatoEbook.PDF)
 public class GeneratePDF implements GenerateEbook {
 
-    public void generate(Ebook ebook) {
-        var arquivoDeSaida = ebook.arquivoSaida();
+    public void generate(Ebook ebook, Path arquivoDeSaida) {
         var capitulos = ebook.capitulos();
         try (var writer = new PdfWriter(Files.newOutputStream(arquivoDeSaida));
             var pdf = new PdfDocument(writer);

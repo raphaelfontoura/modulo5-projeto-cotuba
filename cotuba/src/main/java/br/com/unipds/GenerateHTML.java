@@ -15,8 +15,7 @@ import java.util.stream.Collectors;
 public class GenerateHTML implements GenerateEbook{
 
     @Override
-    public void generate(Ebook ebook) {
-        Path arquivoSaida = ebook.arquivoSaida();
+    public void generate(Ebook ebook, Path arquivoSaida) {
         try {
             Path diretorioHTML = Files.createDirectory(arquivoSaida);
             int i = 1;
