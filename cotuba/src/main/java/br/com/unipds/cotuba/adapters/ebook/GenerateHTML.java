@@ -1,5 +1,9 @@
-package br.com.unipds;
+package br.com.unipds.cotuba.adapters.ebook;
 
+import br.com.unipds.cotuba.domain.Capitulo;
+import br.com.unipds.cotuba.domain.Ebook;
+import br.com.unipds.cotuba.domain.FormatoEbook;
+import br.com.unipds.cotuba.ports.out.GenerateEbook;
 import jakarta.enterprise.context.ApplicationScoped;
 
 import java.io.IOException;
@@ -12,7 +16,7 @@ import java.util.stream.Collectors;
 
 @ApplicationScoped
 @EbookQualifier(FormatoEbook.HTML)
-public class GenerateHTML implements GenerateEbook{
+public class GenerateHTML implements GenerateEbook {
 
     @Override
     public void generate(Ebook ebook, Path arquivoSaida) {

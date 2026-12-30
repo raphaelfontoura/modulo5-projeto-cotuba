@@ -1,5 +1,7 @@
-package br.com.unipds;
+package br.com.unipds.cotuba.cli;
 
+import br.com.unipds.cotuba.application.dto.ParametrosCotuba;
+import br.com.unipds.cotuba.application.CotubaService;
 import jakarta.enterprise.inject.se.SeContainer;
 import jakarta.enterprise.inject.se.SeContainerInitializer;
 

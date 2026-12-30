@@ -1,5 +1,6 @@
-package br.com.unipds;
+package br.com.unipds.cotuba.adapters.ebook;
 
+import br.com.unipds.cotuba.domain.FormatoEbook;
 import jakarta.inject.Qualifier;
 
 import java.lang.annotation.ElementType;

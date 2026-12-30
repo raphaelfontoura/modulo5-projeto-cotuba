@@ -1,5 +1,7 @@
-package br.com.unipds;
+package br.com.unipds.cotuba.cli;
 
+import br.com.unipds.cotuba.application.dto.ParametrosCotuba;
+import br.com.unipds.cotuba.domain.FormatoEbook;
 import org.apache.commons.cli.CommandLine;
 import org.apache.commons.cli.CommandLineParser;
 import org.apache.commons.cli.DefaultParser;

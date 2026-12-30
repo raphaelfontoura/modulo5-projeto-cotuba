@@ -1,5 +1,8 @@
-package br.com.unipds;
+package br.com.unipds.cotuba.adapters.ebook;
 
+import br.com.unipds.cotuba.domain.Ebook;
+import br.com.unipds.cotuba.domain.FormatoEbook;
+import br.com.unipds.cotuba.ports.out.GenerateEbook;
 import com.itextpdf.html2pdf.HtmlConverter;
 import com.itextpdf.kernel.pdf.PdfDocument;
 import com.itextpdf.kernel.pdf.PdfOutline;

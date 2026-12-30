@@ -1,4 +1,4 @@
-package br.com.unipds;
+package br.com.unipds.cotuba.cli;
 
 import com.itextpdf.kernel.pdf.PdfDocument;
 import com.itextpdf.kernel.pdf.PdfReader;

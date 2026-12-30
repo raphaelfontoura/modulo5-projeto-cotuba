@@ -1,5 +1,8 @@
-package br.com.unipds;
+package br.com.unipds.cotuba.adapters.ebook;
 
+import br.com.unipds.cotuba.domain.Ebook;
+import br.com.unipds.cotuba.domain.FormatoEbook;
+import br.com.unipds.cotuba.ports.out.GenerateEbook;
 import jakarta.enterprise.context.ApplicationScoped;
 import nl.siegmann.epublib.domain.Author;
 import nl.siegmann.epublib.domain.Book;
