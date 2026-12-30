@@ -1,7 +1,7 @@
-package br.com.unipds.cotuba.cli;
+package br.com.unipds.cotuba.presentation;
 
-import br.com.unipds.cotuba.application.dto.ParametrosCotuba;
-import br.com.unipds.cotuba.application.CotubaService;
+import br.com.unipds.cotuba.ports.in.CotubaUseCase;
+import br.com.unipds.cotuba.ports.in.ParametrosCotuba;
 import jakarta.enterprise.inject.se.SeContainer;
 import jakarta.enterprise.inject.se.SeContainerInitializer;
 
@@ -20,7 +20,7 @@ public class Main {
         ParametrosCotuba parametrosCotuba = null;
         try(SeContainer container = SeContainerInitializer.newInstance().initialize()) {
             parametrosCotuba = commandLineBuilder.builder(args);
-            var cotubaService = container.select(CotubaService.class).get();
+            var cotubaService = container.select(CotubaUseCase.class).get();
             cotubaService.executar(parametrosCotuba);
             return 0;
 

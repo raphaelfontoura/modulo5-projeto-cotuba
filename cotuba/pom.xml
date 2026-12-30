@@ -79,18 +79,20 @@
 
         <dependency>
             <groupId>org.jmolecules</groupId>
-            <artifactId>jmolecules-layered-architecture</artifactId>
+            <artifactId>jmolecules-hexagonal-architecture</artifactId>
         </dependency>
 
         <dependency>
             <groupId>org.jmolecules.integrations</groupId>
             <artifactId>jmolecules-archunit</artifactId>
+            <scope>test</scope>
         </dependency>
 
         <dependency>
             <groupId>com.tngtech.archunit</groupId>
             <artifactId>archunit-junit5</artifactId>
             <version>1.5.1</version>
+            <scope>test</scope>
         </dependency>
 
     </dependencies>
@@ -118,7 +120,7 @@
                             <transformers>
                                 <transformer
                                         implementation="org.apache.maven.plugins.shade.resource.ManifestResourceTransformer">
-                                    <mainClass>br.com.unipds.cotuba.cli.Main</mainClass>
+                                    <mainClass>br.com.unipds.cotuba.presentation.Main</mainClass>
                                 </transformer>
                             </transformers>
                         </configuration>

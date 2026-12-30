@@ -1,4 +1,4 @@
-package br.com.unipds.cotuba.application.dto;
+package br.com.unipds.cotuba.ports.in;
 
 import br.com.unipds.cotuba.domain.FormatoEbook;
 

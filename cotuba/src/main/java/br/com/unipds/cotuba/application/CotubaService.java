@@ -1,8 +1,9 @@
 package br.com.unipds.cotuba.application;
 
-import br.com.unipds.cotuba.application.dto.ParametrosCotuba;
 import br.com.unipds.cotuba.domain.Capitulo;
 import br.com.unipds.cotuba.domain.Ebook;
+import br.com.unipds.cotuba.ports.in.CotubaUseCase;
+import br.com.unipds.cotuba.ports.in.ParametrosCotuba;
 import br.com.unipds.cotuba.ports.out.LerPropriedadesEbook;
 import br.com.unipds.cotuba.ports.out.RenderizadorMarkdown;
 import br.com.unipds.cotuba.ports.out.GenerateEbook;
@@ -16,7 +17,7 @@ import java.util.List;
 
 @Service
 @ApplicationScoped
-public class CotubaService {
+public class CotubaService implements CotubaUseCase {
 
     private final RepositorioMarkdowns repositorio;
     private final RenderizadorMarkdown parserMarkdown;
@@ -34,6 +35,7 @@ public class CotubaService {
         this.selecionadorGerador = selecionadorGerador;
     }
 
+    @Override
     public void executar(ParametrosCotuba parametrosCotuba) {
 
         var diretorioDosMD = parametrosCotuba.diretorioDosMD();
