@@ -28,7 +28,7 @@ public class ParserMarkdown {
                     .markdown(markdown)
                     .build();
         } catch (Exception ex) {
-            throw new IllegalStateException("Erro ao renderizar para HTML o arquivo " + markdown.arquivo(), ex);
+            throw new IllegalStateException("Erro ao renderizar para HTML o arquivo " + markdown.nomeArquivo(), ex);
         }
     }
 }

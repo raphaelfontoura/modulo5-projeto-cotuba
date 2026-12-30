@@ -1,11 +1,15 @@
 package br.com.unipds;
 
+import org.jmolecules.ddd.annotation.AggregateRoot;
+import org.jmolecules.ddd.annotation.Identity;
+
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
 
+@AggregateRoot
 public record Ebook(
-        String titulo,
+        @Identity String titulo,
         String autor,
         FormatoEbook formato,
         List<Capitulo> capitulos,

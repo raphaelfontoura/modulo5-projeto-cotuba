@@ -1,6 +1,9 @@
 package br.com.unipds;
 
-import java.nio.file.Path;
+import org.jmolecules.ddd.annotation.Entity;
+import org.jmolecules.ddd.annotation.Identity;
 
-public record Markdown(String conteudo, Path arquivo) {
+
+@Entity
+public record Markdown(@Identity String nomeArquivo, String conteudo) {
 }

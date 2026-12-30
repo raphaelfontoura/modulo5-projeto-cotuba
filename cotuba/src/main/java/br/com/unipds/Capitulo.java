@@ -1,7 +1,11 @@
 package br.com.unipds;
 
+import org.jmolecules.ddd.annotation.Entity;
+import org.jmolecules.ddd.annotation.Identity;
+
+@Entity
 public record Capitulo(
-        String titulo,
+        @Identity String titulo,
         String html,
         Markdown markdown
 ) {

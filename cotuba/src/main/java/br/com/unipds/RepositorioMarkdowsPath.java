@@ -29,7 +29,8 @@ public class RepositorioMarkdowsPath implements RepositorioMarkdowns {
 
     private Markdown lerMarkdown(Path arquivo) {
         try {
-            return new Markdown(Files.readString(arquivo), arquivo);
+            String fileName = arquivo.getFileName().toString();
+            return new Markdown(fileName, Files.readString(arquivo));
         } catch (IOException ex) {
             throw new IllegalStateException("Erro ao ler o arquivo " + arquivo, ex);
         }
